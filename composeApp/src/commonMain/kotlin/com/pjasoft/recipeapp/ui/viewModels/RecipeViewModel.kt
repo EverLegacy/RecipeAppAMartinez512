@@ -36,6 +36,10 @@ class RecipeViewModel : ViewModel() {
     fun hideModal(){
         showSheet = false
     }
+    fun loadRecipes() {
+        getRecipes()
+    }
+
 
     fun generateRecipe(prompt: Prompt){
         viewModelScope.launch {

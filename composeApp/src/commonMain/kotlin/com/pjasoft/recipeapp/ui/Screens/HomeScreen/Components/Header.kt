@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +25,8 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun Header(onLoguot: () -> Unit){
+fun Header(onLoguot: () -> Unit,
+           onRefresh: () -> Unit){
     val colors = MaterialTheme.colorScheme
     Row (
         modifier = Modifier
@@ -42,6 +44,13 @@ fun Header(onLoguot: () -> Unit){
             Text(
                 text = "Adrian Martinez",
                 fontWeight = FontWeight.Bold
+            )
+        }
+        IconButton(onClick = onRefresh) {
+            Icon(
+                imageVector = Icons.Default.Refresh,
+                contentDescription = "Refresh",
+                tint = colors.primary
             )
         }
         Box(

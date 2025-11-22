@@ -1,6 +1,7 @@
 package com.pjasoft.recipeapp.ui.Screens.HomeScreen
 
 import androidx.compose.foundation.background
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -106,6 +107,9 @@ fun HomeScreen(navController: NavController){
         }
     )
 
+
+
+
     LazyColumn (
         modifier = Modifier
             .fillMaxSize()
@@ -113,23 +117,36 @@ fun HomeScreen(navController: NavController){
             .safeContentPadding()
             .padding(5.dp)
     ){
-        //header
+
+
+
+
+
+        //Header
         item {
             Header(
                 onLoguot = {
-                Preferences.clearSettings()
-                navController.navigate(LoginScreenRoute){
-                    popUpTo(HomeScreenRoute){
-                        inclusive = true
+                    Preferences.clearSettings()
+                    navController.navigate(LoginScreenRoute) {
+                        popUpTo(HomeScreenRoute) {
+                            inclusive = true
+                        }
                     }
+                },
+                onRefresh = {
+                    viewModel.loadRecipes()
                 }
-            })
+            )
         }
-        //fin del header
 
-        item {
+
+
+
+
+
+            item {
             Text(
-                text = "Crea, Cocina, Comparte y disfruta",
+                text = "Crea, Cocina, y Disfruta",
                 style = MaterialTheme
                     .typography
                     .headlineMedium
@@ -177,7 +194,8 @@ fun HomeScreen(navController: NavController){
 
         item {
             Text(
-                text = "Tus recetas recientes"
+                text = "Tus recetas recientes" +
+                        ""
             )
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
