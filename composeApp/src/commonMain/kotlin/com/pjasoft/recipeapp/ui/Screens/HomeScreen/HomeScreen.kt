@@ -194,7 +194,7 @@ fun HomeScreen(navController: NavController){
 
         item {
             Text(
-                text = "Tus recetas recientes" +
+                text = "Tus recetas guardadas" +
                         ""
             )
             LazyRow(
@@ -239,30 +239,40 @@ fun HomeScreen(navController: NavController){
             )
             Spacer(modifier = Modifier.height(10.dp))
 
-            Text(
-                text = "Ideas Rapidas"
+            Text(text = "Ideas Rapidas"
             )
             Spacer(modifier = Modifier.height(10.dp))
 
-            LazyRow (
+            LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ){
-                items(tags){ tag ->
+            ) {
+                items(tags) { tag ->
                     Text(
                         text = tag,
                         modifier = Modifier
                             .clip(CircleShape)
                             .background(colors.primary.copy(alpha = 0.1f))
                             .padding(horizontal = 20.dp, vertical = 10.dp)
-                            .clickable{
-
-                            },
+                            .clickable {
+                                viewModel.getRandomRecipe(tag)
+                            }
+                        ,
                         color = colors.primary,
                         fontWeight = FontWeight.Bold
                     )
                 }
             }
+
+
+
+
+
+
             Spacer(modifier = Modifier.height(10.dp))
+
+
+
+
 
             Row(
                 modifier = Modifier
@@ -270,19 +280,16 @@ fun HomeScreen(navController: NavController){
                     .clip(RoundedCornerShape(16.dp))
                     .background(colors.primary.copy(alpha = 0.1f))
                     .padding(20.dp)
-                    .clickable{
-
-                    },
+                    .clickable {
+                        viewModel.getCompletelyRandomRecipe()
+                    }
+                ,
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text(
-                        text = "No sabes que cocinar hoy?"
-                    )
-                    Text(
-                        text = "Genera una receta"
-                    )
+                    Text(text = "No sabes que cocinar hoy?")
+                    Text(text = "Genera una receta")
                 }
                 Icon(
                     imageVector = Icons.Default.AutoAwesome,

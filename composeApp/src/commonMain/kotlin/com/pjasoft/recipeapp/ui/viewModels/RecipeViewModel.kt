@@ -73,6 +73,7 @@ class RecipeViewModel : ViewModel() {
         }
     }
 
+
     fun saveRecipeInDb(){
         viewModelScope.launch {
             try {
@@ -94,4 +95,49 @@ class RecipeViewModel : ViewModel() {
             }
         }
     }
+
+    fun getRandomRecipe(tag: String) {
+        viewModelScope.launch {
+            try {
+                isLoading = true
+
+                val result = recipeService.generateRecipe(
+                    Prompt(
+                        ingredients = tag
+                    )
+                )
+
+                generatedRecipe = result
+                showSheet = true
+
+            } catch (e: Exception) {
+                println(e.toString())
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
+    fun getCompletelyRandomRecipe() {
+        viewModelScope.launch {
+            try {
+                isLoading = true
+
+                val result = recipeService.generateRecipe(
+                    Prompt(ingredients = "sal")
+                )
+
+                generatedRecipe = result
+                showSheet = true
+
+            } catch (e: Exception) {
+                println(e.toString())
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
+
+
 }

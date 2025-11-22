@@ -36,7 +36,7 @@ import com.pjasoft.recipeapp.domain.models.Recipe
 import com.pjasoft.recipeapp.ui.RecipeTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 @Composable
-fun GeneratedRecipe(recipe: RecipeDTO?, onSave: () -> Unit){
+fun GeneratedRecipe(recipe: RecipeDTO?, onSave: () -> Unit ){
     val colors = MaterialTheme.colorScheme
     Column(
         modifier = Modifier
